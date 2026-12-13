@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANTERRA GROUP VIP</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d19;color:white;font-family:Arial,sans-serif;padding-bottom:75px}
+header{padding:24px 17px;background:linear-gradient(120deg,#171b3c,#42245f);border-bottom:1px solid #c6a45b}
+.logo{font-size:23px;font-weight:bold;color:#f0d28a}
+header p{font-size:11px;color:#ccc;margin-top:6px}
+main{max-width:650px;margin:auto;padding:16px}
+section{display:none}
+section.active{display:block}
+.card{background:#131d30;border:1px solid #293b57;border-radius:15px;padding:17px;margin-bottom:14px}
+.balance{background:linear-gradient(120deg,#38205e,#15576c);padding:23px;border-radius:16px;margin-bottom:18px}
+.balance h1{font-size:32px;color:#f2d58b;margin:12px 0}
+h2{font-size:20px;color:#edcf83;margin:18px 0 13px}
+h3{font-size:16px;margin-bottom:10px}
+p{font-size:13px;color:#bbc5d6;line-height:1.7}
+.plan{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plan strong{font-size:23px;color:#edcf83}
+button{border:0;border-radius:9px;padding:12px 16px;background:linear-gradient(90deg,#c49a48,#f0d58c);color:#111;font-weight:bold}
+.full{width:100%}
+input,select{width:100%;padding:13px;margin:8px 0 15px;background:#0a1425;color:white;border:1px solid #40516b;border-radius:9px}
+label{font-size:13px;color:#dce1ec}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111b2e;border-top:1px solid #35425b;display:flex;justify-content:space-around;padding:10px 2px}
+nav button{background:none;color:#e2e5ed;font-size:11px;padding:8px 4px}
+#message{color:#f0d28a;padding:12px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">VANTERRA GROUP VIP</div>
+ <p>PREMIUM MEMBER PORTAL</p>
+</header>
+<main>
+
+<section id="home" class="active">
+ <div class="balance">
+  <p>MY ACCOUNT BALANCE</p>
+  <h1>$0.00</h1>
+  <p>Welcome to Vanterra VIP</p>
+ </div>
+ <div class="card">
+  <h3>My Account</h3>
+  <p>Account ID: <span id="userId"></span></p>
+  <p>Membership: Standard</p>
+ </div>
+ <div class="card">
+  <h3>My Referral Link</h3>
+  <input id="refLink" readonly>
+  <button class="full" onclick="copyLink()">COPY LINK</button>
+ </div>
+</section>
+
+<section id="plans">
+ <h2>VIP PLANS</h2>
+ <div id="planList"></div>
+</section>
+
+<section id="deposit">
+ <h2>DEPOSIT</h2>
+ <div class="card">
+  <label>Payment Method</label>
+  <select id="method">
+   <option>USDT TRC20</option>
+   <option>USDT BEP20</option>
+   <option>TON</option>
+   <option>Binance Pay</option>
+  </select>
+  <label>Amount USD</label>
+  <input id="amount" type="number" placeholder="Enter amount">
+  <label>Transaction ID</label>
+  <input id="txid" placeholder="Transaction ID">
+  <label>Screenshot</label>
+  <input id="screenshot" type="file" accept="image/*">
+  <button class="full" onclick="deposit()">SUBMIT DEPOSIT</button>
+ </div>
+</section>
+
+<section id="withdraw">
+ <h2>WITHDRAW</h2>
+ <div class="card">
+  <label>Amount (Minimum $1.50)</label>
+  <input id="withdrawAmount" type="number" min="1.5" placeholder="Amount">
+  <label>Payment Method</label>
+  <select id="withdrawMethod">
+   <option>USDT TRC20</option>
+   <option>USDT BEP20</option>
+   <option>TON</option>
+   <option>Binance Pay</option>
+  </select>
+  <label>Wallet Address</label>
+  <input id="wallet" placeholder="Wallet address">
+  <button class="full" onclick="withdraw()">SUBMIT WITHDRAW</button>
+ </div>
+</section>
+
+<section id="referral">
+ <h2>REFERRAL PROGRAM</h2>
+ <div class="card">
+  <p>Share your personal referral link.</p>
+  <input id="refLink2" readonly>
+  <button class="full" onclick="copyLink()">COPY LINK</button>
+ </div>
+ <div class="card">
+  <h3>Commission Examples</h3>
+  <p>$13 Deposit — $1.20</p>
+  <p>$21 Deposit — $2.00</p>
+  <p>$50 Deposit — $5.00</p>
+  <p>$100 Deposit — $10.00</p>
+  <p>$150 Deposit — $15.00</p>
+  <p>$250 Deposit — $25.00</p>
+ </div>
+</section>
+
+<section id="history">
+ <h2>HISTORY</h2>
+ <div class="card" id="historyList">
+  <p>No transactions yet.</p>
+ </div>
+</section>
+<div id="message"></div>
+</main>
+
+<nav>
+ <button onclick="page('home')">Home</button>
+ <button onclick="page('plans')">Plans</button>
+ <button onclick="page('deposit')">Deposit</button>
+ <button onclick="page('withdraw')">Withdraw</button>
+ <button onclick="page('referral')">Referral</button>
+ <button onclick="page('history')">History</button>
+</nav>
+
+<script>
+let userId=localStorage.getItem("vanterraUser");
+if(!userId){
+ userId="VTR"+Math.random().toString(36).slice(2,9).toUpperCase();
+ localStorage.setItem("vanterraUser",userId);
+}
+document.getElementById("userId").textContent=userId;
+
+let link=location.origin+location.pathname+"?ref="+userId;
+document.getElementById("refLink").value=link;
+document.getElementById("refLink2").value=link;
+
+let ref=new URLSearchParams(location.search).get("ref");
+if(ref && ref!==userId && !localStorage.getItem("vanterraRef")){
+ localStorage.setItem("vanterraRef",ref);
+}
+
+function page(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.getElementById("message").textContent="";
+}
+function msg(t){document.getElementById("message").textContent=t}
+function copyLink(){
+ let input=document.getElementById("refLink");
+ input.select();
+ document.execCommand("copy");
+ msg("Referral link copied!");
+}
+
+[13,21,50,100,150,250].forEach(n=>{
+ let d=document.createElement("div");
+ d.className="card plan";
+ d.innerHTML="<div><strong>$"+n+"</strong><p>VIP Membership</p></div><button onclick='choose("+n+")'>SELECT</button>";
+ document.getElementById("planList").appendChild(d);
+});
+function choose(n){
+ document.getElementById("amount").value=n;
+ page("deposit");
+}
+
+let records=[];
+function record(type,amount){
+ records.unshift({type,amount});
+ document.getElementById("historyList").innerHTML=records.map(r=>"<p>"+r.type+" — $"+r.amount+" — Pending</p>").join("");
+}
+function deposit(){
+ let a=Number(document.getElementById("amount").value);
+ let tx=document.getElementById("txid").value.trim();
+ let file=document.getElementById("screenshot").files[0];
+ if(a<=0 || !tx || !file){msg("Complete all deposit fields.");return}
+ record("Deposit",a);
+ msg("Demo request recorded. Awaiting verification.");
+}
+function withdraw(){
+ let a=Number(document.getElementById("withdrawAmount").value);
+ let w=document.getElementById("wallet").value.trim();
+ if(a<1.5 || !w){msg("Enter amount (minimum $1.50) and wallet.");return}
+ record("Withdrawal",a);
+ msg("Demo request recorded.");
+}
+</script>
+</body>
+</html>
