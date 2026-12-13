@@ -4,198 +4,416 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
 <title>VANTERRA GROUP VIP</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080d19;color:white;font-family:Arial,sans-serif;padding-bottom:75px}
-header{padding:24px 17px;background:linear-gradient(120deg,#171b3c,#42245f);border-bottom:1px solid #c6a45b}
-.logo{font-size:23px;font-weight:bold;color:#f0d28a}
-header p{font-size:11px;color:#ccc;margin-top:6px}
-main{max-width:650px;margin:auto;padding:16px}
-section{display:none}
-section.active{display:block}
-.card{background:#131d30;border:1px solid #293b57;border-radius:15px;padding:17px;margin-bottom:14px}
-.balance{background:linear-gradient(120deg,#38205e,#15576c);padding:23px;border-radius:16px;margin-bottom:18px}
-.balance h1{font-size:32px;color:#f2d58b;margin:12px 0}
-h2{font-size:20px;color:#edcf83;margin:18px 0 13px}
-h3{font-size:16px;margin-bottom:10px}
-p{font-size:13px;color:#bbc5d6;line-height:1.7}
-.plan{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.plan strong{font-size:23px;color:#edcf83}
-button{border:0;border-radius:9px;padding:12px 16px;background:linear-gradient(90deg,#c49a48,#f0d58c);color:#111;font-weight:bold}
-.full{width:100%}
-input,select{width:100%;padding:13px;margin:8px 0 15px;background:#0a1425;color:white;border:1px solid #40516b;border-radius:9px}
-label{font-size:13px;color:#dce1ec}
-nav{position:fixed;bottom:0;left:0;right:0;background:#111b2e;border-top:1px solid #35425b;display:flex;justify-content:space-around;padding:10px 2px}
-nav button{background:none;color:#e2e5ed;font-size:11px;padding:8px 4px}
-#message{color:#f0d28a;padding:12px;font-size:13px}
+:root {
+  --bg:#080d1b;
+  --panel:#121e32;
+  --panel2:#192943;
+  --gold:#f4d17a;
+  --gold2:#d9ad4e;
+  --text:#f5f7ff;
+  --muted:#aab6cc;
+  --border:#293b59;
+  --green:#42d69a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial, sans-serif;padding-bottom:85px;
+}
+header{
+  padding:25px 20px;background:linear-gradient(120deg,#191c43,#40205d);
+  border-bottom:1px solid var(--gold2);
+}
+header h1{margin:0;color:var(--gold);font-size:27px}
+header p{color:#d0d2e0;margin:10px 0 0}
+main{max-width:700px;margin:auto;padding:18px}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:20px;padding:20px;margin-bottom:18px;
+}
+.balance{
+  background:linear-gradient(120deg,#35205d,#15516a);
+  padding:30px 24px;border-radius:22px;margin-bottom:18px;
+}
+.balance small{color:#d4d9e7;font-size:15px}
+.balance h2{font-size:42px;color:var(--gold);margin:14px 0}
+h3{margin:0 0 16px;font-size:20px}
+.muted{color:var(--muted);line-height:1.6}
+input,select{
+  width:100%;padding:14px;margin:8px 0 14px;
+  border-radius:11px;border:1px solid #40516d;
+  background:#0b1425;color:white;font-size:15px;
+}
+button{
+  border:0;border-radius:12px;padding:14px 18px;
+  background:linear-gradient(90deg,var(--gold2),var(--gold));
+  color:#17120a;font-size:15px;font-weight:bold;
+  cursor:pointer;width:100%;
+}
+button.secondary{
+  background:#263854;color:white;border:1px solid #425574;
+}
+button:active{opacity:.8}
+.nav{
+  position:fixed;bottom:0;left:0;right:0;
+  display:flex;overflow-x:auto;gap:4px;
+  background:#111d31;border-top:1px solid var(--border);
+  padding:10px 5px;z-index:5;
+}
+.nav button{
+  min-width:75px;background:transparent;color:#dce3f2;
+  padding:10px 7px;font-size:12px;
+}
+.nav button.active{color:var(--gold)}
+.page{display:none}
+.page.active{display:block}
+.plan{
+  border:1px solid #344765;background:#17263d;
+  padding:18px;border-radius:16px;margin:12px 0;
+}
+.plan h3{color:var(--gold);margin-bottom:8px}
+.price{font-size:27px;font-weight:bold;margin:8px 0}
+.tag{
+  display:inline-block;color:var(--green);
+  background:#15372f;padding:5px 9px;
+  border-radius:20px;font-size:12px;
+}
+.notice{
+  border:1px solid #6a5630;background:#302817;
+  color:#f5d99b;border-radius:12px;padding:12px;
+  font-size:13px;line-height:1.6;margin:12px 0;
+}
+.item{
+  border-bottom:1px solid var(--border);
+  padding:13px 0;overflow-wrap:anywhere;
+}
+.item:last-child{border:0}
+.small{font-size:12px;color:var(--muted)}
+.copyline{overflow-wrap:anywhere;background:#0b1425;padding:13px;border-radius:10px;margin:10px 0}
+footer{text-align:center;color:#77849b;padding:15px;font-size:12px}
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="logo">VANTERRA GROUP VIP</div>
- <p>PREMIUM MEMBER PORTAL</p>
+  <h1>VANTERRA GROUP VIP</h1>
+  <p>PREMIUM MEMBER PORTAL</p>
 </header>
+
 <main>
 
-<section id="home" class="active">
- <div class="balance">
-  <p>MY ACCOUNT BALANCE</p>
-  <h1>$0.00</h1>
-  <p>Welcome to Vanterra VIP</p>
- </div>
- <div class="card">
-  <h3>My Account</h3>
-  <p>Account ID: <span id="userId"></span></p>
-  <p>Membership: Standard</p>
- </div>
- <div class="card">
-  <h3>My Referral Link</h3>
-  <input id="refLink" readonly>
-  <button class="full" onclick="copyLink()">COPY LINK</button>
- </div>
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="balance">
+    <small>MY ACCOUNT BALANCE</small>
+    <h2 id="balance">$0.00</h2>
+    <p>Welcome to Vanterra VIP</p>
+  </div>
+
+  <div class="card">
+    <h3>My Account</h3>
+    <p>Account ID: <b id="accountId"></b></p>
+    <p>Membership: <b>Standard</b></p>
+    <p class="small">Your account information is stored locally in this demo.</p>
+  </div>
+
+  <div class="card">
+    <h3>Quick Access</h3>
+    <button onclick="showPage('plans')">View Plans</button><br><br>
+    <button class="secondary" onclick="showPage('deposit')">Submit Deposit Request</button>
+  </div>
+
+  <div class="notice">
+    Demo version: no real deposits, withdrawals, earnings, or account balances are processed here.
+  </div>
 </section>
 
-<section id="plans">
- <h2>VIP PLANS</h2>
- <div id="planList"></div>
+<!-- PLANS -->
+<section id="plans" class="page">
+  <div class="card">
+    <h3>Membership Plans</h3>
+    <p class="muted">Choose a membership package. Package prices do not promise investment returns or profits.</p>
+
+    <div class="plan">
+      <h3>Starter Plan</h3>
+      <div class="price">$13</div>
+      <span class="tag">Membership package</span>
+      <p class="muted">Package price: $13</p>
+      <button onclick="choosePlan(13)">Select Plan</button>
+    </div>
+
+    <div class="plan">
+      <h3>Basic Plan</h3>
+      <div class="price">$21</div>
+      <span class="tag">Membership package</span>
+      <p class="muted">Package price: $21</p>
+      <button onclick="choosePlan(21)">Select Plan</button>
+    </div>
+
+    <div class="plan">
+      <h3>Silver Plan</h3>
+      <div class="price">$50</div>
+      <span class="tag">Membership package</span>
+      <p class="muted">Package price: $50</p>
+      <button onclick="choosePlan(50)">Select Plan</button>
+    </div>
+
+    <div class="plan">
+      <h3>Gold Plan</h3>
+      <div class="price">$100</div>
+      <span class="tag">Membership package</span>
+      <p class="muted">Package price: $100</p>
+      <button onclick="choosePlan(100)">Select Plan</button>
+    </div>
+
+    <div class="plan">
+      <h3>Premium Plan</h3>
+      <div class="price">$150</div>
+      <span class="tag">Membership package</span>
+      <p class="muted">Package price: $150</p>
+      <button onclick="choosePlan(150)">Select Plan</button>
+    </div>
+
+    <div class="plan">
+      <h3>VIP Plan</h3>
+      <div class="price">$250</div>
+      <span class="tag">Membership package</span>
+      <p class="muted">Package price: $250</p>
+      <button onclick="choosePlan(250)">Select Plan</button>
+    </div>
+  </div>
 </section>
 
-<section id="deposit">
- <h2>DEPOSIT</h2>
- <div class="card">
-  <label>Payment Method</label>
-  <select id="method">
-   <option>USDT TRC20</option>
-   <option>USDT BEP20</option>
-   <option>TON</option>
-   <option>Binance Pay</option>
-  </select>
-  <label>Amount USD</label>
-  <input id="amount" type="number" placeholder="Enter amount">
-  <label>Transaction ID</label>
-  <input id="txid" placeholder="Transaction ID">
-  <label>Screenshot</label>
-  <input id="screenshot" type="file" accept="image/*">
-  <button class="full" onclick="deposit()">SUBMIT DEPOSIT</button>
- </div>
+<!-- DEPOSIT -->
+<section id="deposit" class="page">
+  <div class="card">
+    <h3>Deposit Request</h3>
+    <p class="muted">Submit a payment request for review. This demo does not receive or verify payments.</p>
+
+    <form id="depositForm">
+      <label>Select Payment Method</label>
+      <select id="depositMethod" required>
+        <option value="">Choose method</option>
+        <option>Binance Pay</option>
+        <option>USDT TRC20</option>
+        <option>USDT BEP20</option>
+        <option>TON</option>
+      </select>
+
+      <label>Amount (USD)</label>
+      <input id="depositAmount" type="number" min="1" step="0.01" placeholder="Enter amount" required>
+
+      <label>Transaction ID</label>
+      <input id="transactionId" type="text" placeholder="Enter transaction ID" required>
+
+      <button type="submit">Submit Request</button>
+    </form>
+    <div class="notice">Do not send money to an address unless you have independently verified the recipient and payment details.</div>
+  </div>
 </section>
 
-<section id="withdraw">
- <h2>WITHDRAW</h2>
- <div class="card">
-  <label>Amount (Minimum $1.50)</label>
-  <input id="withdrawAmount" type="number" min="1.5" placeholder="Amount">
-  <label>Payment Method</label>
-  <select id="withdrawMethod">
-   <option>USDT TRC20</option>
-   <option>USDT BEP20</option>
-   <option>TON</option>
-   <option>Binance Pay</option>
-  </select>
-  <label>Wallet Address</label>
-  <input id="wallet" placeholder="Wallet address">
-  <button class="full" onclick="withdraw()">SUBMIT WITHDRAW</button>
- </div>
+<!-- WITHDRAW -->
+<section id="withdraw" class="page">
+  <div class="card">
+    <h3>Withdrawal Request</h3>
+    <p class="muted">This is a demo request form. No money is transferred.</p>
+
+    <form id="withdrawForm">
+      <label>Withdrawal Method</label>
+      <select id="withdrawMethod" required>
+        <option value="">Choose method</option>
+        <option>USDT TRC20</option>
+        <option>USDT BEP20</option>
+        <option>TON</option>
+        <option>Binance Pay</option>
+      </select>
+
+      <label>Amount (USD)</label>
+      <input id="withdrawAmount" type="number" min="1" step="0.01" placeholder="Enter amount" required>
+
+      <label>Wallet Address</label>
+      <input id="walletAddress" type="text" placeholder="Enter your wallet address" required>
+
+      <button type="submit">Submit Request</button>
+    </form>
+  </div>
 </section>
 
-<section id="referral">
- <h2>REFERRAL PROGRAM</h2>
- <div class="card">
-  <p>Share your personal referral link.</p>
-  <input id="refLink2" readonly>
-  <button class="full" onclick="copyLink()">COPY LINK</button>
- </div>
- <div class="card">
-  <h3>Commission Examples</h3>
-  <p>$13 Deposit — $1.20</p>
-  <p>$21 Deposit — $2.00</p>
-  <p>$50 Deposit — $5.00</p>
-  <p>$100 Deposit — $10.00</p>
-  <p>$150 Deposit — $15.00</p>
-  <p>$250 Deposit — $25.00</p>
- </div>
+<!-- REFERRAL -->
+<section id="referral" class="page">
+  <div class="card">
+    <h3>My Referral Link</h3>
+    <p class="muted">Invite people to learn about the membership service. Do not promise profits or guaranteed rewards.</p>
+    <div class="copyline" id="referralLink"></div>
+    <button onclick="copyReferral()">COPY LINK</button>
+    <p id="copyMessage" class="small"></p>
+  </div>
+
+  <div class="card">
+    <h3>Referral Information</h3>
+    <p class="muted">Your referral ID:</p>
+    <b id="referralId"></b>
+    <p class="muted">Referral visits and any eligible rewards must be verified by the secure server. This demo does not calculate or pay commissions.</p>
+  </div>
 </section>
 
-<section id="history">
- <h2>HISTORY</h2>
- <div class="card" id="historyList">
-  <p>No transactions yet.</p>
- </div>
+<!-- HISTORY -->
+<section id="history" class="page">
+  <div class="card">
+    <h3>Request History</h3>
+    <p class="muted">Requests saved on this device in demo mode.</p>
+    <div id="historyList">No requests yet.</div>
+  </div>
 </section>
-<div id="message"></div>
+
+<footer>
+  VANTERRA GROUP VIP · Demo Portal
+</footer>
 </main>
 
-<nav>
- <button onclick="page('home')">Home</button>
- <button onclick="page('plans')">Plans</button>
- <button onclick="page('deposit')">Deposit</button>
- <button onclick="page('withdraw')">Withdraw</button>
- <button onclick="page('referral')">Referral</button>
- <button onclick="page('history')">History</button>
+<nav class="nav">
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('plans',this)">Plans</button>
+  <button onclick="showPage('deposit',this)">Deposit</button>
+  <button onclick="showPage('withdraw',this)">Withdraw</button>
+  <button onclick="showPage('referral',this)">Referral</button>
+  <button onclick="showPage('history',this)">History</button>
 </nav>
 
 <script>
-let userId=localStorage.getItem("vanterraUser");
-if(!userId){
- userId="VTR"+Math.random().toString(36).slice(2,9).toUpperCase();
- localStorage.setItem("vanterraUser",userId);
-}
-document.getElementById("userId").textContent=userId;
+const storageKey = "vanterra_demo_requests";
+const accountKey = "vanterra_demo_account";
 
-let link=location.origin+location.pathname+"?ref="+userId;
-document.getElementById("refLink").value=link;
-document.getElementById("refLink2").value=link;
-
-let ref=new URLSearchParams(location.search).get("ref");
-if(ref && ref!==userId && !localStorage.getItem("vanterraRef")){
- localStorage.setItem("vanterraRef",ref);
+function makeId(){
+  return "VTR" + Math.random().toString(36).slice(2,10).toUpperCase();
 }
 
-function page(id){
- document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.getElementById("message").textContent="";
-}
-function msg(t){document.getElementById("message").textContent=t}
-function copyLink(){
- let input=document.getElementById("refLink");
- input.select();
- document.execCommand("copy");
- msg("Referral link copied!");
+let accountId = localStorage.getItem(accountKey);
+if(!accountId){
+  accountId = makeId();
+  localStorage.setItem(accountKey,accountId);
 }
 
-[13,21,50,100,150,250].forEach(n=>{
- let d=document.createElement("div");
- d.className="card plan";
- d.innerHTML="<div><strong>$"+n+"</strong><p>VIP Membership</p></div><button onclick='choose("+n+")'>SELECT</button>";
- document.getElementById("planList").appendChild(d);
+document.getElementById("accountId").textContent = accountId;
+document.getElementById("referralId").textContent = accountId;
+
+const referralURL = location.origin + location.pathname + "?ref=" + encodeURIComponent(accountId);
+document.getElementById("referralLink").textContent = referralURL;
+
+function showPage(id,btn){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  else {
+    const index = ["home","plans","deposit","withdraw","referral","history"].indexOf(id);
+    document.querySelectorAll(".nav button")[index].classList.add("active");
+  }
+  if(id==="history") renderHistory();
+  window.scrollTo(0,0);
+}
+
+function choosePlan(amount){
+  document.getElementById("depositAmount").value = amount;
+  showPage("deposit");
+}
+
+function getRequests(){
+  try{
+    return JSON.parse(localStorage.getItem(storageKey) || "[]");
+  }catch(e){
+    return [];
+  }
+}
+
+function saveRequest(request){
+  const requests = getRequests();
+  requests.unshift(request);
+  localStorage.setItem(storageKey,JSON.stringify(requests));
+  renderHistory();
+}
+
+document.getElementById("depositForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  saveRequest({
+    type:"Deposit",
+    amount:Number(document.getElementById("depositAmount").value),
+    method:document.getElementById("depositMethod").value,
+    reference:document.getElementById("transactionId").value,
+    date:new Date().toLocaleString(),
+    status:"Demo request - not verified"
+  });
+
+  alert("Demo deposit request saved on this device. No payment was received.");
+  this.reset();
+  showPage("history");
 });
-function choose(n){
- document.getElementById("amount").value=n;
- page("deposit");
+
+document.getElementById("withdrawForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  saveRequest({
+    type:"Withdrawal",
+    amount:Number(document.getElementById("withdrawAmount").value),
+    method:document.getElementById("withdrawMethod").value,
+    reference:document.getElementById("walletAddress").value,
+    date:new Date().toLocaleString(),
+    status:"Demo request - not processed"
+  });
+
+  alert("Demo withdrawal request saved on this device. No money was transferred.");
+  this.reset();
+  showPage("history");
+});
+
+function renderHistory(){
+  const list = document.getElementById("historyList");
+  const requests = getRequests();
+
+  if(!requests.length){
+    list.textContent = "No requests yet.";
+    return;
+  }
+
+  list.innerHTML = "";
+  requests.forEach(r=>{
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const title = document.createElement("b");
+    title.textContent = r.type + " - $" + Number(r.amount).toFixed(2);
+
+    const detail = document.createElement("p");
+    detail.className = "small";
+    detail.textContent = r.method + " | " + r.date;
+
+    const status = document.createElement("p");
+    status.className = "small";
+    status.textContent = r.status;
+
+    div.append(title,detail,status);
+    list.appendChild(div);
+  });
 }
 
-let records=[];
-function record(type,amount){
- records.unshift({type,amount});
- document.getElementById("historyList").innerHTML=records.map(r=>"<p>"+r.type+" — $"+r.amount+" — Pending</p>").join("");
+async function copyReferral(){
+  const link = document.getElementById("referralLink").textContent;
+  try{
+    await navigator.clipboard.writeText(link);
+    document.getElementById("copyMessage").textContent = "Link copied!";
+  }catch(e){
+    document.getElementById("copyMessage").textContent = "Please select and copy the link manually.";
+  }
 }
-function deposit(){
- let a=Number(document.getElementById("amount").value);
- let tx=document.getElementById("txid").value.trim();
- let file=document.getElementById("screenshot").files[0];
- if(a<=0 || !tx || !file){msg("Complete all deposit fields.");return}
- record("Deposit",a);
- msg("Demo request recorded. Awaiting verification.");
-}
-function withdraw(){
- let a=Number(document.getElementById("withdrawAmount").value);
- let w=document.getElementById("wallet").value.trim();
- if(a<1.5 || !w){msg("Enter amount (minimum $1.50) and wallet.");return}
- record("Withdrawal",a);
- msg("Demo request recorded.");
-}
+
+renderHistory();
 </script>
 </body>
 </html>
