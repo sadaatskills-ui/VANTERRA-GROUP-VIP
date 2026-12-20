@@ -292,39 +292,68 @@ window.copyReferral=async function(){
  }catch(e){appMessage("Select and copy the ID manually.");}
 };
 
-window.sendRequest=async function(type){
- if(!currentUser){appMessage("Please login first.");return;}
- const isDeposit=type==="deposit";
- const amount=Number($(isDeposit?"depositAmount":"withdrawAmount").value);
- if(!Number.isFinite(amount)||amount<=0){
-  appMessage("Enter a valid amount.");
-  return;
- }
- let data={
-  uid:currentUser.uid,
-  email:currentUser.email || "",
-  amount:amount,
-  status:"pending",
-  createdAt:Date.now()
- };
- if(isDeposit){
-  data.note=$("depositNote").value.trim();
- }else{
-  data.walletAddress=$("walletAddress").value.trim();
-  data.network=$("walletNetwork").value;
-  if(!data.walletAddress){appMessage("Enter your wallet address.");return;}
- }
- try{
-  const path=(isDeposit?"depositRequests/":"withdrawRequests/")+currentUser.uid;
-  const newRequest=push(ref(db,path));
-  await set(newRequest,data);
-  appMessage("Your request was submitted. It is waiting for admin review.");
-  if(isDeposit){$("depositAmount").value="";$("depositNote").value="";}
-  else{$("withdrawAmount").value="";$("walletAddress").value="";}
-  loadHistory();
- }catch(e){appMessage(errorText(e));}
-};
+window.sendRequest = async function(type) {
+  if (!currentUser) {
+    appMessage("Please login first.");
+    return;
+  }
 
+  const isDeposit = type === "deposit";
+  const amount = Number(
+    $(isDeposit ? "depositAmount" : "withdrawAmount").value
+  );
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    appMessage("Enter a valid amount.");
+    return;
+  }
+
+  const data = {
+    uid: currentUser.uid,
+    email: currentUser.email || "",
+    amount,
+    type,
+    status: "pending",
+    createdAt: Date.now()
+  };
+
+  if (isDeposit) {
+    data.note = $("depositNote").value.trim();
+  } else {
+    data.walletAddress = $("walletAddress").value.trim();
+    data.network = $("walletNetwork").value;
+
+    if (!data.walletAddress) {
+      appMessage("Enter your wallet address.");
+      return;
+    }
+  }
+
+  try {
+    const path = (isDeposit ? "depositRequests/" : "withdrawRequests/") + currentUser.uid;
+    const newRequest = push(ref(db, path));
+    await set(newRequest, data);
+
+    fetch("https://script.google.com/macros/s/AKfycbzkNwKj542j1s4olL6OYaVFHtca1iZpa16rbYqvfDwJWh1fdrrK5k-ClvM0C3lFiTwE/exec", {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data)
+    });
+
+    appMessage("Request submitted successfully.");
+    if (isDeposit) {
+      $("depositAmount").value = "";
+      $("depositNote").value = "";
+    } else {
+      $("withdrawAmount").value = "";
+      $("walletAddress").value = "";
+    }
+    loadHistory();
+  } catch (error) {
+    appMessage(error.message);
+  }
+};
 async function loadHistory(){
  if(!currentUser)return;
  const list=$("historyList");
