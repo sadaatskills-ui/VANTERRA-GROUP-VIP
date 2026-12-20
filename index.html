@@ -1,297 +1,4 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VANTERRA GROUP VIP</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d19;color:#f5f6fb;font-family:Arial,sans-serif}
-header{padding:28px 20px;background:linear-gradient(120deg,#28183f,#43245b);border-bottom:3px solid #d9b85f}
-header h1{margin:0;color:#f5d77c;font-size:27px}
-header p{color:#ddd;margin:15px 0 0}
-main{max-width:650px;margin:22px auto;padding:0 15px 100px}
-.card{background:#142036;border:1px solid #34445e;border-radius:23px;padding:22px;margin-bottom:20px}
-h2{color:#f4d47b}
-input,select{width:100%;padding:15px;margin:9px 0 16px;border-radius:12px;border:1px solid #52627b;background:#091326;color:white;font-size:16px}
-button{border:0;border-radius:12px;padding:14px 18px;background:linear-gradient(100deg,#d5ad4f,#ffe49a);color:#171321;font-weight:bold;font-size:16px;cursor:pointer;margin:5px 3px}
-button.secondary{background:#273955;color:white}
-button:disabled{opacity:.5}
-.hidden{display:none!important}
-.balance{background:linear-gradient(120deg,#39235d,#14516c);padding:28px;border-radius:25px;margin-bottom:20px}
-.balance small{font-size:17px;color:#ddd}
-.balance strong{display:block;font-size:48px;color:#ffdc82;margin:15px 0}
-nav{position:fixed;bottom:0;left:0;right:0;background:#142036;border-top:1px solid #34445e;display:flex;justify-content:space-around;padding:12px 3px;z-index:5}
-nav button{background:transparent;color:white;padding:8px 5px;font-size:13px}
-nav button.active{color:#f4d47b}
-.notice{padding:12px;border-radius:10px;background:#0b172a;color:#d9dce5;line-height:1.5}
-#message{margin:12px 0;color:#f4d47b;white-space:pre-wrap}
-.plan{border:1px solid #43536b;border-radius:14px;padding:14px;margin:10px 0}
-.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-</style>
-</head>
-<body>
-
-<header>
-<h1>VANTERRA GROUP VIP</h1>
-<p>PREMIUM MEMBER PORTAL</p>
-</header>
-
-<main>
-<div id="authBox" class="card">
-<h2 id="authTitle">Member Login</h2>
-<div id="registerFields" class="hidden">
-<label>Full Name</label>
-<input id="fullName" placeholder="Your full name">
-</div>
-<label>Email</label>
-<input id="email" type="email" placeholder="Enter your email">
-<label>Password</label>
-<input id="password" type="password" placeholder="Enter password">
-<button id="loginBtn" onclick="login()">LOGIN</button>
-<button id="registerBtn" class="secondary" onclick="register()">CREATE ACCOUNT</button>
-<button class="secondary" onclick="resetPassword()">FORGOT PASSWORD?</button>
-<div id="message"></div>
-</div>
-
-<div id="appBox" class="hidden">
-<div class="balance">
-<small>MY ACCOUNT BALANCE</small>
-<strong id="balance">$0.00</strong>
-Welcome to Vanterra VIP
-</div>
-
-<section id="homeSection">
-<div class="card">
-<h2>💎 My Account</h2>
-<p>Account ID: <b id="accountId">---</b></p>
-<p>Email: <span id="userEmail"></span></p>
-<p>Membership: <b>Standard</b></p>
-</div>
-<div class="card">
-<h2>💰 DEPOSIT / WITHDRAW</h2>
-<button onclick="showSection('depositSection')">💎 DEPOSIT</button>
-<button onclick="showSection('withdrawSection')">💸 WITHDRAW</button>
-</div>
-<div class="card">
-<h2>📢 Important</h2>
-<p class="notice">Deposit and withdrawal requests are sent to the administrator for review. A request does not mean that a payment has been made or approved.</p>
-</div>
-</section>
-
-<section id="plansSection" class="hidden">
-<div class="card">
-<h2>💎 VIP PLANS</h2>
-<div id="plans"></div>
-<p class="notice">Plan selection is informational only. It does not make a payment or activate VIP membership.</p>
-</div>
-</section>
-
-<section id="referralSection" class="hidden">
-<div class="card">
-<h2>👥 REFERRAL</h2>
-<p>Your referral ID:</p>
-<input id="referralLink" readonly>
-<button onclick="copyReferral()">COPY REFERRAL ID</button>
-<p class="notice">Referral rewards are not enabled yet.</p>
-</div>
-</section>
-
-<section id="historySection" class="hidden">
-<div class="card">
-<h2>📜 MY REQUEST HISTORY</h2>
-<div id="historyList">Loading...</div>
-</div>
-</section>
-
-<section id="depositSection" class="hidden">
-<div class="card">
-<h2>💎 DEPOSIT REQUEST</h2>
-<label>Amount (USD)</label>
-<input id="depositAmount" type="number" min="1" step="0.01" placeholder="Enter amount">
-<label>Transaction ID / Payment note</label>
-<input id="depositNote" placeholder="Enter transaction ID">
-<button onclick="sendRequest('deposit')">SUBMIT DEPOSIT REQUEST</button>
-<button class="secondary" onclick="showSection('homeSection')">BACK</button>
-</div>
-</section>
-
-<section id="withdrawSection" class="hidden">
-<div class="card">
-<h2>💸 WITHDRAW REQUEST</h2>
-<label>Amount (USD)</label>
-<input id="withdrawAmount" type="number" min="1" step="0.01" placeholder="Enter amount">
-<label>Wallet address</label>
-<input id="walletAddress" placeholder="Enter your wallet address">
-<label>Network</label>
-<select id="walletNetwork">
-<option value="BEP20">USDT BEP20</option>
-<option value="TRC20">USDT TRC20</option>
-<option value="TON">TON</option>
-</select>
-<button onclick="sendRequest('withdraw')">SUBMIT WITHDRAW REQUEST</button>
-<button class="secondary" onclick="showSection('homeSection')">BACK</button>
-</div>
-</section>
-
-<div class="card">
-<button class="secondary" onclick="logout()">LOG OUT</button>
-<div id="appMessage"></div>
-</div>
-</div>
-</main>
-
-<nav id="bottomNav" class="hidden">
-<button class="active" onclick="showSection('homeSection',this)">🏠<br>Home</button>
-<button onclick="showSection('plansSection',this)">💎<br>Plans</button>
-<button onclick="showSection('referralSection',this)">👥<br>Referral</button>
-<button onclick="showSection('historySection',this)">📜<br>History</button>
-</nav>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {
- getAuth, createUserWithEmailAndPassword,
- signInWithEmailAndPassword, sendPasswordResetEmail,
- signOut, onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {
- getDatabase, ref, set, push, get
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyACM6QvvNyueCkrM6GYMXOlyFQIfsW4rL0",
- authDomain: "vanterra-group-vip-2ccf7.firebaseapp.com",
- databaseURL: "https://vanterra-group-vip-2ccf7-default-rtdb.firebaseio.com",
- projectId: "vanterra-group-vip-2ccf7",
- storageBucket: "vanterra-group-vip-2ccf7.firebasestorage.app",
- messagingSenderId: "779490013341",
- appId: "1:779490013341:web:fd080b6ba07da4a45b6474",
- measurementId: "G-HG9MPYB2R3"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
-
-let currentUser = null;
-
-const $ = id => document.getElementById(id);
-function message(text){ $("message").textContent=text; }
-function appMessage(text){ $("appMessage").textContent=text; }
-
-window.login = async function(){
- const email=$("email").value.trim();
- const password=$("password").value;
- if(!email || !password){message("Enter your email and password.");return;}
- try{
-  message("Logging in...");
-  await signInWithEmailAndPassword(auth,email,password);
-  message("");
- }catch(e){message(errorText(e));}
-};
-
-window.register = async function(){
- const name=$("fullName").value.trim();
- const email=$("email").value.trim();
- const password=$("password").value;
- if(!name || !email || password.length<6){
-  message("Enter your name, valid email and password (at least 6 characters).");
-  return;
- }
- try{
-  message("Creating account...");
-  const credential=await createUserWithEmailAndPassword(auth,email,password);
-  const user=credential.user;
-  await set(ref(db,"users/"+user.uid+"/profile"),{
-   displayName:name,
-   email:user.email,
-   createdAt:Date.now(),
-   membership:"standard"
-  });
-  message("Account created successfully.");
- }catch(e){message(errorText(e));}
-};
-
-window.resetPassword = async function(){
- const email=$("email").value.trim();
- if(!email){message("First enter your email.");return;}
- try{
-  await sendPasswordResetEmail(auth,email);
-  message("Password reset email sent. Check your inbox.");
- }catch(e){message(errorText(e));}
-};
-
-window.logout = async function(){
- await signOut(auth);
-};
-
-function errorText(e){
- const errors={
-  "auth/email-already-in-use":"This email already has an account. Please login.",
-  "auth/invalid-email":"Email address is not valid.",
-  "auth/weak-password":"Password must be at least 6 characters.",
-  "auth/invalid-credential":"Email or password is incorrect.",
-  "auth/operation-not-allowed":"Enable Email/Password in Firebase Authentication.",
-  "PERMISSION_DENIED":"Database permission denied. Check your Firebase Rules."
- };
- return errors[e.code] || e.message || "Something went wrong.";
-}
-
-onAuthStateChanged(auth,async user=>{
- currentUser=user;
- if(!user){
-  $("authBox").classList.remove("hidden");
-  $("appBox").classList.add("hidden");
-  $("bottomNav").classList.add("hidden");
-  $("registerFields").classList.remove("hidden");
-  $("authTitle").textContent="Member Login / Register";
-  $("loginBtn").classList.remove("hidden");
-  $("registerBtn").classList.remove("hidden");
-  return;
- }
- $("authBox").classList.add("hidden");
- $("appBox").classList.remove("hidden");
- $("bottomNav").classList.remove("hidden");
- $("accountId").textContent=user.uid.slice(0,10).toUpperCase();
- $("userEmail").textContent=user.email || "";
- $("referralLink").value=user.uid;
- try{
-  const snap=await get(ref(db,"users/"+user.uid+"/profile"));
-  if(!snap.exists()){
-   await set(ref(db,"users/"+user.uid+"/profile"),{
-    displayName:user.displayName || "Member",
-    email:user.email,
-    createdAt:Date.now(),
-    membership:"standard"
-   });
-  }
- }catch(e){appMessage(errorText(e));}
- loadHistory();
-});
-
-window.showSection=function(id,button){
- const sections=["homeSection","plansSection","referralSection","historySection","depositSection","withdrawSection"];
- sections.forEach(s=>$(s).classList.add("hidden"));
- $(id).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- if(id==="historySection")loadHistory();
-};
-
-const planAmounts=[13,21,50,100,150,250];
-$("plans").innerHTML=planAmounts.map(amount=>
- `<div class="plan row"><b>VIP Plan $${amount}</b><span>Contact admin for details</span></div>`
-).join("");
-
-window.copyReferral=async function(){
- try{
-  await navigator.clipboard.writeText($("referralLink").value);
-  appMessage("Referral ID copied.");
- }catch(e){appMessage("Select and copy the ID manually.");}
-};
-
 window.sendRequest = async function(type) {
   if (!currentUser) {
     appMessage("Please login first.");
@@ -311,8 +18,7 @@ window.sendRequest = async function(type) {
   const data = {
     uid: currentUser.uid,
     email: currentUser.email || "",
-    amount,
-    type,
+    amount: amount,
     status: "pending",
     createdAt: Date.now()
   };
@@ -332,52 +38,38 @@ window.sendRequest = async function(type) {
   try {
     const path = (isDeposit ? "depositRequests/" : "withdrawRequests/") + currentUser.uid;
     const newRequest = push(ref(db, path));
+
     await set(newRequest, data);
+
+    const telegramData = {
+      type: type,
+      amount: amount,
+      email: data.email,
+      uid: data.uid,
+      walletAddress: data.walletAddress || ""
+    };
 
     fetch("https://script.google.com/macros/s/AKfycbzkNwKj542j1s4olL6OYaVFHtca1iZpa16rbYqvfDwJWh1fdrrK5k-ClvM0C3lFiTwE/exec", {
       method: "POST",
       mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(data)
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(telegramData)
     });
 
-    appMessage("Request submitted successfully.");
+    appMessage("Request submitted. Waiting for admin review.");
+
     if (isDeposit) {
       $("depositAmount").value = "";
-      $("depositNote").value = "";
     } else {
       $("withdrawAmount").value = "";
       $("walletAddress").value = "";
     }
+
     loadHistory();
+
   } catch (error) {
     appMessage(error.message);
   }
 };
-async function loadHistory(){
- if(!currentUser)return;
- const list=$("historyList");
- list.textContent="Loading...";
- try{
-  const [deposits,withdrawals]=await Promise.all([
-   get(ref(db,"depositRequests/"+currentUser.uid)),
-   get(ref(db,"withdrawRequests/"+currentUser.uid))
-  ]);
-  let items=[];
-  if(deposits.exists())Object.entries(deposits.val()).forEach(([id,v])=>items.push({...v,type:"Deposit"}));
-  if(withdrawals.exists())Object.entries(withdrawals.val()).forEach(([id,v])=>items.push({...v,type:"Withdraw"}));
-  items.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  if(!items.length){list.textContent="No requests yet.";return;}
-  list.innerHTML=items.map(v=>
-   `<div class="plan"><b>${v.type}: $${Number(v.amount).toFixed(2)}</b>
-   <p>Status: ${safe(v.status)}</p>
-   <small>${v.createdAt?new Date(v.createdAt).toLocaleString():""}</small></div>`
-  ).join("");
- }catch(e){list.textContent=errorText(e);}
-}
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-</script>
-</body>
-</html>
