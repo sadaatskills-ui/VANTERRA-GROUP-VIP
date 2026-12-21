@@ -19,6 +19,7 @@ button,input{font:inherit}button{cursor:pointer;border:0}
 .profile-info{min-width:0;flex:1}.profile-info small{opacity:.8}.email{font-size:14px;font-weight:700;overflow-wrap:anywhere;margin:5px 0}.invite{font-size:12px;opacity:.95}
 .vip{background:#004f2c;color:#ffeb69;border:1px solid #ffe45c;border-radius:18px;padding:10px;font-size:12px;text-align:center;font-weight:bold}
 .balance{margin:18px 14px 14px;padding:20px 12px;border-radius:23px;background:linear-gradient(120deg,#00ad52,#00743b);color:#fff;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 8px 18px #008b4430}
+.countdown{margin:0 14px 16px;padding:16px;border-radius:18px;background:linear-gradient(110deg,#fff3bf,#fff9df);border:1px solid #f1df9c;text-align:center;color:#193b2b}.countdown strong{display:block;font-size:30px;color:#075b34;letter-spacing:1px;margin:5px 0}.countdown small{font-weight:700}
 .balance>div{text-align:center;padding:0 7px}.balance>div+div{border-left:1px solid #ffffff65}.balance small{font-size:12px;opacity:.88}.amount{font-size:27px;font-weight:800;margin-top:8px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 14px 18px}.action{background:white;border:1px solid #e6f2ea;border-radius:22px;padding:19px 8px;box-shadow:0 5px 14px #075b3410;color:var(--ink);font-size:16px;font-weight:700}.action .ico{display:block;font-size:30px;color:var(--green);margin-bottom:8px}
 .panel{background:white;border:1px solid var(--line);border-radius:23px;margin:0 14px 16px;padding:8px 17px;box-shadow:0 5px 15px #075b3408}
@@ -53,6 +54,7 @@ button,input{font:inherit}button{cursor:pointer;border:0}
       <div><small>Total balance (USDT)</small><div class="amount" id="balance">0.00</div></div>
       <div><small>Recharge amount (USDT)</small><div class="amount" id="rechargeTotal">0.00</div></div>
     </div>
+    <div class="countdown"><small>Withdrawal Reset Countdown</small><strong id="withdrawTimer">Available now</strong><small id="withdrawHint">You can request a withdrawal</small></div>
     <div class="actions">
       <button class="action" onclick="openSection('deposit')"><span class="ico">▣＋</span>Recharge</button>
       <button class="action" onclick="openSection('withdraw')"><span class="ico">▤↓</span>Withdraw</button>
@@ -136,6 +138,8 @@ const db = firebase.database();
 let currentUser = null;
 let userListener = null;
 let recordsListener = null;
+let lastWithdrawalAt = 0;
+let countdownInterval = null;
 
 function showToast(message){
   const el=document.getElementById('toast');el.textContent=message;el.style.display='block';
@@ -172,6 +176,8 @@ async function signIn(){
 function signOut(){auth.signOut();showToast('Signed out')}
 function renderUser(data){
   data=data||{};
+  lastWithdrawalAt=Number(data.lastWithdrawalAt||0);
+  updateWithdrawalTimer();
   const email=currentUser?.email||data.email||'—';
   document.getElementById('userEmail').textContent=email;
   document.getElementById('accountEmail').textContent=email;
@@ -202,8 +208,22 @@ function listenRecords(){
     if(!found)list.innerHTML='<p class="hint">No financial requests yet.</p>';
   });
 }
+function updateWithdrawalTimer(){
+  const timer=document.getElementById('withdrawTimer'),hint=document.getElementById('withdrawHint');
+  if(!timer||!hint)return;
+  if(countdownInterval)clearInterval(countdownInterval);
+  const tick=()=>{
+    const remaining=Math.max(0,lastWithdrawalAt+24*60*60*1000-Date.now());
+    if(remaining<=0){timer.textContent='Available now';hint.textContent='You can request a withdrawal';return}
+    const h=Math.floor(remaining/3600000),m=Math.floor((remaining%3600000)/60000),sec=Math.floor((remaining%60000)/1000);
+    timer.textContent=[h,m,sec].map(v=>String(v).padStart(2,'0')).join(':');
+    hint.textContent='Please wait until the 24-hour limit ends';
+  };
+  tick();countdownInterval=setInterval(tick,1000);
+}
 async function submitRequest(type){
   if(!currentUser){showToast('Please sign in first');return}
+  if(type==='withdrawal' && Date.now()<lastWithdrawalAt+24*60*60*1000){showToast('You can withdraw once every 24 hours. Please wait for the countdown.');return}
   const isDep=type==='deposit';
   const amount=Number(document.getElementById(isDep?'depAmount':'wdAmount').value);
   const tx=isDep?document.getElementById('depTx').value.trim():document.getElementById('wdWallet').value.trim();
