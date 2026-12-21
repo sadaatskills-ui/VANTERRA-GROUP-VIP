@@ -1,75 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#078b45">
+<title>VANTERRA GROUP VIP</title>
+<style>
+:root{--green:#078b45;--deep:#005b32;--mint:#eafaf1;--gold:#e9c83e;--ink:#14251c;--muted:#718078;--line:#e6eee9}
+*{box-sizing:border-box}body{margin:0;background:#f4fbf7;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:540px;margin:auto;min-height:100vh;background:#f7fcf9;padding-bottom:90px}
+.top{padding:22px 20px 18px;background:linear-gradient(135deg,#fff,#e5f9ed);display:flex;align-items:center;gap:13px}
+.logo{width:62px;height:62px;border-radius:19px;background:linear-gradient(145deg,#087b3d,#00b85c);display:grid;place-items:center;color:#ffe45c;font-size:37px;font-weight:900;border:3px solid #f5dc55;box-shadow:0 5px 16px #078b4530}
+.brand{font-weight:900;font-size:20px;line-height:1.05;color:#075b34}.brand span{color:#0aa653}.tag{font-size:11px;color:#43815e;margin-top:6px}
+.header-actions{margin-left:auto;display:flex;gap:8px}.small-btn{background:white;border:1px solid #d9eee1;border-radius:50px;padding:9px 11px;color:var(--deep)}
+.profile{margin:0 14px;padding:18px 16px;border-radius:24px;background:linear-gradient(120deg,#00a94f,#005f35);color:white;display:flex;align-items:center;gap:13px;box-shadow:0 8px 20px #008e4930}
+.avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(145deg,#f5d84b,#b48c0c);border:3px solid #ffed73;color:#075b34;font-size:32px;font-weight:900;display:grid;place-items:center;flex-shrink:0}
+.profile-info{min-width:0;flex:1}.profile-info small{opacity:.8}.email{font-size:14px;font-weight:700;overflow-wrap:anywhere;margin:5px 0}.invite{font-size:12px;opacity:.95}
+.vip{background:#004f2c;color:#ffeb69;border:1px solid #ffe45c;border-radius:18px;padding:10px;font-size:12px;text-align:center;font-weight:bold}
+.balance{margin:18px 14px 14px;padding:20px 12px;border-radius:23px;background:linear-gradient(120deg,#00ad52,#00743b);color:#fff;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 8px 18px #008b4430}
+.balance>div{text-align:center;padding:0 7px}.balance>div+div{border-left:1px solid #ffffff65}.balance small{font-size:12px;opacity:.88}.amount{font-size:27px;font-weight:800;margin-top:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 14px 18px}.action{background:white;border:1px solid #e6f2ea;border-radius:22px;padding:19px 8px;box-shadow:0 5px 14px #075b3410;color:var(--ink);font-size:16px;font-weight:700}.action .ico{display:block;font-size:30px;color:var(--green);margin-bottom:8px}
+.panel{background:white;border:1px solid var(--line);border-radius:23px;margin:0 14px 16px;padding:8px 17px;box-shadow:0 5px 15px #075b3408}
+.menu-row{width:100%;display:flex;align-items:center;gap:14px;background:white;padding:17px 3px;text-align:left;color:var(--ink);border-bottom:1px solid var(--line);font-size:15px}.menu-row:last-child{border:0}.menu-row .ico{width:29px;color:var(--green);font-size:22px}.arrow{margin-left:auto;color:#12613b;font-size:23px}
+.section{display:none;margin:18px 14px}.section.active{display:block}.section h2{font-size:20px;color:var(--deep)}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:13px}
+.field{display:block;width:100%;padding:13px;border:1px solid #dce9e0;border-radius:12px;margin:8px 0 13px;background:#fbfefc;color:var(--ink)}
+.primary{width:100%;padding:14px;border-radius:13px;background:linear-gradient(100deg,#00a94f,#006b39);color:white;font-weight:800;margin-top:7px}
+.secondary{background:#edf8f1;color:var(--deep)}.hint{font-size:12px;color:var(--muted);line-height:1.5}.record{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.record:last-child{border:0}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(540px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:8px 4px max(8px,env(safe-area-inset-bottom));box-shadow:0 -5px 20px #073b2010}
+.nav{background:white;color:#607268;padding:6px 1px;font-size:11px}.nav b{display:block;font-size:22px;margin-bottom:4px}.nav.active{color:var(--green);font-weight:bold}
+.modal{position:fixed;inset:0;background:#001b0e88;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal.show{display:flex}.modal-box{width:min(430px,100%);background:white;border-radius:22px;padding:22px}.modal-box h2{margin-top:0;color:var(--deep)}.close{float:right;background:#edf8f1;border-radius:50%;padding:7px 11px}
+#auth{position:fixed;inset:0;background:#f4fbf7;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.authbox{width:min(440px,100%);background:white;padding:24px;border-radius:24px;box-shadow:0 10px 35px #064b2518}.authbox .logo{margin:auto auto 12px}
+.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#123d28;color:#fff;padding:12px 18px;border-radius:12px;display:none;z-index:30;font-size:13px;max-width:90%;text-align:center}
+@media(min-width:600px){body{padding:18px 0}.app{border-radius:26px;overflow:hidden;box-shadow:0 10px 40px #073b2015}.bottom{bottom:18px;border-radius:0 0 26px 26px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo">V</div>
+    <div><div class="brand">VANTERRA<br>GROUP <span>VIP</span></div><div class="tag">Together for a Better Future</div></div>
+    <div class="header-actions"><button class="small-btn" onclick="showToast('Notifications will appear here')">♧</button><button class="small-btn" onclick="showToast('Language: English')">EN⌄</button></div>
+  </header>
 
-window.sendRequest = async function(type) {
-  if (!currentUser) {
-    appMessage("Please login first.");
-    return;
-  }
+  <main id="home">
+    <div class="profile">
+      <div class="avatar">V</div>
+      <div class="profile-info"><small>Account:</small><div class="email" id="userEmail">Sign in to continue</div><div class="invite">Invitation code: <b id="inviteCode">—</b></div></div>
+      <div class="vip">♛<br>VIP<br><b id="vipLevel">0</b></div>
+    </div>
+    <div class="balance">
+      <div><small>Total balance (USDT)</small><div class="amount" id="balance">0.00</div></div>
+      <div><small>Recharge amount (USDT)</small><div class="amount" id="rechargeTotal">0.00</div></div>
+    </div>
+    <div class="actions">
+      <button class="action" onclick="openSection('deposit')"><span class="ico">▣＋</span>Recharge</button>
+      <button class="action" onclick="openSection('withdraw')"><span class="ico">▤↓</span>Withdraw</button>
+    </div>
+    <div class="panel">
+      <button class="menu-row" onclick="openSection('account')"><span class="ico">◉</span>Account <span class="arrow">›</span></button>
+      <button class="menu-row" onclick="openSection('records')"><span class="ico">▤</span>Financial records <span class="arrow">›</span></button>
+      <button class="menu-row" onclick="openSection('password')"><span class="ico">⬡</span>Change Password <span class="arrow">›</span></button>
+    </div>
+  </main>
 
-  const isDeposit = type === "deposit";
-  const amount = Number(
-    $(isDeposit ? "depositAmount" : "withdrawAmount").value
-  );
+  <section class="section" id="deposit">
+    <h2>Recharge / Deposit</h2>
+    <div class="card">
+      <p><b>Submit a deposit request</b></p>
+      <p class="hint">Enter the amount and transaction reference after completing your transfer. A request is not a confirmed deposit. Your balance changes only after secure admin verification.</p>
+      <label>Amount (USDT)</label><input class="field" id="depAmount" type="number" min="1" step="0.01" placeholder="Example: 10.00">
+      <label>Transaction ID / Hash</label><input class="field" id="depTx" maxlength="150" placeholder="Paste your transaction ID">
+      <button class="primary" onclick="submitRequest('deposit')">Submit deposit request</button>
+    </div>
+  </section>
 
-  if (!Number.isFinite(amount) || amount <= 0) {
-    appMessage("Enter a valid amount.");
-    return;
-  }
+  <section class="section" id="withdraw">
+    <h2>Withdraw</h2>
+    <div class="card">
+      <p><b>Withdrawal request</b></p>
+      <p class="hint">A withdrawal request is subject to account verification and available confirmed balance.</p>
+      <label>Amount (USDT)</label><input class="field" id="wdAmount" type="number" min="1" step="0.01" placeholder="Example: 5.00">
+      <label>USDT wallet address (BEP20)</label><input class="field" id="wdWallet" maxlength="120" placeholder="Enter your wallet address">
+      <button class="primary" onclick="submitRequest('withdrawal')">Submit withdrawal request</button>
+    </div>
+  </section>
 
-  const data = {
-    uid: currentUser.uid,
-    email: currentUser.email || "",
-    amount: amount,
-    status: "pending",
-    createdAt: Date.now()
-  };
+  <section class="section" id="income"><h2>Income</h2><div class="card"><p>Your confirmed income records will appear here.</p><p class="hint">No earnings are promised or generated by this display.</p></div></section>
+  <section class="section" id="team"><h2>Team & Referral</h2><div class="card"><p>Your invitation code: <b id="inviteCode2">—</b></p><p class="hint">Referral activity will appear here when enabled by the administrator.</p><button class="primary secondary" onclick="copyInvite()">Copy invitation code</button></div></section>
+  <section class="section" id="level"><h2>VIP Level</h2><div class="card"><p>Your current level: <b id="levelText">VIP 0</b></p><p class="hint">VIP status is assigned by the administrator. No automatic investment return is implied.</p></div></section>
+  <section class="section" id="account"><h2>Account</h2><div class="card"><p>Email: <b id="accountEmail">—</b></p><p>User ID: <small id="uid">—</small></p><button class="primary secondary" onclick="signOut()">Sign out</button></div></section>
+  <section class="section" id="records"><h2>Financial records</h2><div class="card" id="recordsList"><p class="hint">Your deposit and withdrawal requests will appear here.</p></div></section>
+  <section class="section" id="password"><h2>Change Password</h2><div class="card"><label>New password</label><input class="field" type="password" id="newPassword" minlength="6" placeholder="At least 6 characters"><button class="primary" onclick="changePassword()">Update password</button></div></section>
 
-  if (isDeposit) {
-    data.note = $("depositNote").value.trim();
-  } else {
-    data.walletAddress = $("walletAddress").value.trim();
-    data.network = $("walletNetwork").value;
+  <nav class="bottom">
+    <button class="nav active" data-target="home" onclick="navTo('home',this)"><b>⌂</b>Home</button>
+    <button class="nav" data-target="income" onclick="navTo('income',this)"><b>▣</b>Income</button>
+    <button class="nav" data-target="team" onclick="navTo('team',this)"><b>♧</b>Team</button>
+    <button class="nav" data-target="level" onclick="navTo('level',this)"><b>♛</b>Level</button>
+    <button class="nav" data-target="account" onclick="navTo('account',this)"><b>♙</b>Me</button>
+  </nav>
+</div>
 
-    if (!data.walletAddress) {
-      appMessage("Enter your wallet address.");
-      return;
-    }
-  }
+<div id="auth">
+  <div class="authbox">
+    <div class="logo">V</div><h2 style="text-align:center;color:#075b34">VANTERRA GROUP VIP</h2>
+    <p class="hint">Sign in or create your account.</p>
+    <input class="field" id="authEmail" type="email" placeholder="Email address">
+    <input class="field" id="authPassword" type="password" placeholder="Password (minimum 6 characters)">
+    <button class="primary" onclick="signIn()">Sign in</button>
+    <button class="primary secondary" onclick="signUp()">Create account</button>
+    <p class="hint" id="authMessage">Use an email address you control. Never share your password.</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
-  try {
-    const path = (isDeposit ? "depositRequests/" : "withdrawRequests/") + currentUser.uid;
-    const newRequest = push(ref(db, path));
-
-    await set(newRequest, data);
-
-    const telegramData = {
-      type: type,
-      amount: amount,
-      email: data.email,
-      uid: data.uid,
-      walletAddress: data.walletAddress || ""
-    };
-
-    fetch("https://script.google.com/macros/s/AKfycbzkNwKj542j1s4olL6OYaVFHtca1iZpa16rbYqvfDwJWh1fdrrK5k-ClvM0C3lFiTwE/exec", {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify(telegramData)
-    });
-
-    appMessage("Request submitted. Waiting for admin review.");
-
-    if (isDeposit) {
-      $("depositAmount").value = "";
-    } else {
-      $("withdrawAmount").value = "";
-      $("walletAddress").value = "";
-    }
-
-    loadHistory();
-
-  } catch (error) {
-    appMessage(error.message);
-  }
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyACM6QvvNyueCkrM6GYMXOlyFQIfsW4rL0",
+  authDomain: "vanterra-group-vip-2ccf7.firebaseapp.com",
+  databaseURL: "https://vanterra-group-vip-2ccf7-default-rtdb.firebaseio.com",
+  projectId: "vanterra-group-vip-2ccf7",
+  storageBucket: "vanterra-group-vip-2ccf7.firebasestorage.app",
+  messagingSenderId: "779490013341",
+  appId: "1:779490013341:web:fd080b6ba07da4a45b6474",
+  measurementId: "G-HG9MPYB2R3"
 };
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+let currentUser = null;
+let userListener = null;
+let recordsListener = null;
+
+function showToast(message){
+  const el=document.getElementById('toast');el.textContent=message;el.style.display='block';
+  clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2800);
+}
+function openSection(id){
+  document.getElementById('home').style.display=id==='home'?'block':'none';
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.target===id));
+}
+function navTo(id,btn){openSection(id)}
+function randomCode(){return String(Math.floor(100000+Math.random()*900000))}
+function setAuthMessage(t){document.getElementById('authMessage').textContent=t}
+async function signUp(){
+  const email=document.getElementById('authEmail').value.trim();
+  const pass=document.getElementById('authPassword').value;
+  if(!email||pass.length<6){setAuthMessage('Enter a valid email and password with at least 6 characters.');return}
+  try{
+    const cred=await auth.createUserWithEmailAndPassword(email,pass);
+    const code=randomCode();
+    await db.ref('users/'+cred.user.uid).set({
+      email:email, invitationCode:code, balance:0, rechargeTotal:0,
+      vipLevel:0, createdAt:firebase.database.ServerValue.TIMESTAMP
+    });
+    showToast('Account created successfully');
+  }catch(e){setAuthMessage(e.message)}
+}
+async function signIn(){
+  const email=document.getElementById('authEmail').value.trim();
+  const pass=document.getElementById('authPassword').value;
+  try{await auth.signInWithEmailAndPassword(email,pass)}
+  catch(e){setAuthMessage(e.message)}
+}
+function signOut(){auth.signOut();showToast('Signed out')}
+function renderUser(data){
+  data=data||{};
+  const email=currentUser?.email||data.email||'—';
+  document.getElementById('userEmail').textContent=email;
+  document.getElementById('accountEmail').textContent=email;
+  document.getElementById('uid').textContent=currentUser?.uid||'—';
+  document.getElementById('inviteCode').textContent=data.invitationCode||'—';
+  document.getElementById('inviteCode2').textContent=data.invitationCode||'—';
+  document.getElementById('balance').textContent=Number(data.balance||0).toFixed(2);
+  document.getElementById('rechargeTotal').textContent=Number(data.rechargeTotal||0).toFixed(2);
+  document.getElementById('vipLevel').textContent=data.vipLevel||0;
+  document.getElementById('levelText').textContent='VIP '+(data.vipLevel||0);
+}
+function listenRecords(){
+  if(recordsListener)db.ref('requests').off('value',recordsListener);
+  recordsListener=db.ref('requests').on('value',snap=>{
+    const list=document.getElementById('recordsList');list.innerHTML='';
+    let found=false;
+    snap.forEach(typeSnap=>{
+      typeSnap.forEach(userSnap=>{
+        if(userSnap.key!==currentUser.uid)return;
+        userSnap.forEach(reqSnap=>{
+          found=true;const r=reqSnap.val()||{};
+          const row=document.createElement('div');row.className='record';
+          row.textContent=(r.type||'Request')+' · '+Number(r.amount||0).toFixed(2)+' USDT · '+(r.status||'pending')+' · '+(r.createdAt?new Date(r.createdAt).toLocaleString():'');
+          list.appendChild(row);
+        });
+      });
+    });
+    if(!found)list.innerHTML='<p class="hint">No financial requests yet.</p>';
+  });
+}
+async function submitRequest(type){
+  if(!currentUser){showToast('Please sign in first');return}
+  const isDep=type==='deposit';
+  const amount=Number(document.getElementById(isDep?'depAmount':'wdAmount').value);
+  const tx=isDep?document.getElementById('depTx').value.trim():document.getElementById('wdWallet').value.trim();
+  if(!Number.isFinite(amount)||amount<=0){showToast('Enter a valid amount');return}
+  if(!tx){showToast(isDep?'Enter the transaction ID':'Enter your wallet address');return}
+  try{
+    const ref=db.ref('requests/'+type+'/'+currentUser.uid).push();
+    await ref.set({
+      type:type,amount:amount,
+      transactionId:isDep?tx:null,
+      walletAddress:isDep?null:tx,
+      status:'pending',
+      createdAt:firebase.database.ServerValue.TIMESTAMP
+    });
+    document.getElementById(isDep?'depAmount':'wdAmount').value='';
+    if(isDep)document.getElementById('depTx').value='';else document.getElementById('wdWallet').value='';
+    showToast('Request submitted for review');
+    openSection('records');
+  }catch(e){showToast('Could not submit request: '+e.message)}
+}
+async function changePassword(){
+  const p=document.getElementById('newPassword').value;
+  if(p.length<6){showToast('Password must be at least 6 characters');return}
+  try{await currentUser.updatePassword(p);document.getElementById('newPassword').value='';showToast('Password updated')}
+  catch(e){showToast(e.message+' Please sign in again if required.')}
+}
+function copyInvite(){
+  const code=document.getElementById('inviteCode2').textContent;
+  if(!code||code==='—')return showToast('Invitation code not available');
+  if(navigator.clipboard){navigator.clipboard.writeText(code).then(()=>showToast('Invitation code copied'))}
+  else showToast('Invitation code: '+code);
+}
+auth.onAuthStateChanged(user=>{
+  currentUser=user;
+  document.getElementById('auth').style.display=user?'none':'flex';
+  if(user){
+    if(userListener)db.ref('users/'+user.uid).off('value',userListener);
+    userListener=db.ref('users/'+user.uid).on('value',snap=>renderUser(snap.val()));
+    listenRecords();openSection('home');
+  }else{
+    if(userListener&&currentUser)db.ref('users/'+currentUser.uid).off('value',userListener);
+    document.getElementById('userEmail').textContent='Sign in to continue';
+    renderUser({});
+  }
+});
+</script>
+</body>
+</html>
