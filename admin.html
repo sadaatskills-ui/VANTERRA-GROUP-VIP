@@ -97,9 +97,15 @@ async function review(type,uid,rid,status){
    const user=data.users&&data.users[uid];if(!user)return;
    if(status==='approved'){
     const bal=Number(user.balance||0);
-    if(type==='withdrawal'&&bal<amount)return;
-    user.balance=type==='deposit'?bal+amount:bal-amount;
-    if(type==='deposit')user.rechargeTotal=Number(user.rechargeTotal||0)+amount;
+    if(type==='withdrawal'){
+     const last=Number(user.lastWithdrawalAt||0);
+     if(Date.now()<last+24*60*60*1000||bal<amount)return;
+     user.balance=bal-amount;
+     user.lastWithdrawalAt=Date.now();
+    }else{
+     user.balance=bal+amount;
+     user.rechargeTotal=Number(user.rechargeTotal||0)+amount;
+    }
    }
    req.status=status;req.reviewedAt=Date.now();req.reviewedBy=auth.currentUser.uid;
    return data;
