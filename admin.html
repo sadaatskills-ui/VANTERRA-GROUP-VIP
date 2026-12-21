@@ -1,327 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VANTERRA ADMIN PANEL</title>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#078b45"><title>VANTERRA VIP — Admin</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080d19;color:white;
- font-family:Arial,sans-serif;padding:15px
-}
-header{
- background:linear-gradient(120deg,#17142e,#48265d);
- padding:22px;border-bottom:2px solid #d8b45f;
- border-radius:14px;margin-bottom:18px
-}
-h1{color:#f3d58c;font-size:23px;margin:0}
-.card{
- background:#131e32;border:1px solid #34435c;
- border-radius:15px;padding:18px;margin-bottom:15px
-}
-h2{font-size:19px;color:#f3d58c}
-input{
- width:100%;padding:13px;margin:8px 0 15px;
- background:#091323;border:1px solid #52617a;
- color:white;border-radius:9px
-}
-button{
- padding:12px 15px;border:0;border-radius:9px;
- background:#d8b45f;color:#211707;
- font-weight:bold;margin:4px;cursor:pointer
-}
-.reject{background:#813b4b;color:white}
-.secondary{background:#263c53;color:white}
-.stats{
- display:grid;grid-template-columns:1fr 1fr;gap:10px
-}
-.stat{background:#091323;padding:15px;border-radius:10px}
-.stat strong{display:block;font-size:25px;color:#f3d58c;margin-top:8px}
-table{width:100%;border-collapse:collapse;min-width:500px}
-td,th{padding:10px;border-bottom:1px solid #34435c;text-align:left;font-size:13px}
-th{color:#f3d58c}
-.tablewrap{overflow-x:auto}
-.status{color:#f3d58c;font-size:13px;overflow-wrap:anywhere}
-.hidden{display:none}
-</style>
-</head>
-
+*{box-sizing:border-box}body{margin:0;background:#f3faf6;color:#173426;font-family:Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:18px}.head{display:flex;align-items:center;gap:12px;background:white;border:1px solid #e1eee6;border-radius:18px;padding:15px;margin-bottom:16px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#087b3d,#00b85c);border:2px solid #ead34b;color:#ffe45c;display:grid;place-items:center;font-weight:900;font-size:29px}.brand{font-weight:900;color:#075b34;font-size:19px}.brand span{color:#0aa653}.sub{font-size:12px;color:#728278;margin-top:4px}.right{margin-left:auto}.btn{border:0;border-radius:10px;padding:10px 13px;background:#078b45;color:white;font-weight:700}.btn.red{background:#b83232}.btn.light{background:#eaf7ef;color:#075b34}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stat,.panel{background:white;border:1px solid #e1eee6;border-radius:17px;padding:16px}.stat small{color:#708177}.stat strong{display:block;font-size:24px;color:#087b3d;margin-top:8px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{padding:11px 15px;border:1px solid #dcebe1;border-radius:12px;background:white;color:#145b37}.tab.active{background:#078b45;color:white}.request{background:white;border:1px solid #e1eee6;border-radius:16px;padding:15px;margin-bottom:11px}.request-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.amount{font-size:20px;font-weight:800;color:#087b3d}.meta{font-size:13px;color:#64766b;line-height:1.7;overflow-wrap:anywhere;margin:10px 0}.status{font-size:12px;border-radius:30px;padding:5px 9px;background:#fff3d9;color:#8a5a00}.status.approved{background:#e5f7eb;color:#087b3d}.status.rejected{background:#fdeaea;color:#a32222}.actions{display:flex;gap:8px;flex-wrap:wrap}.empty{padding:25px;text-align:center;color:#74847a}.login{max-width:420px;margin:9vh auto;background:white;padding:24px;border-radius:20px;border:1px solid #e1eee6}.field{width:100%;padding:13px;border:1px solid #dce9e0;border-radius:11px;margin:8px 0 13px}.notice{background:#fff8e5;border:1px solid #f1dfaa;border-radius:13px;padding:12px;font-size:12px;line-height:1.5;margin:12px 0}.hidden{display:none!important}@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.wrap{padding:10px}.stat:last-child{grid-column:span 2}}
+</style></head>
 <body>
-
-<header>
-<h1>VANTERRA GROUP VIP</h1>
-<p>ADMIN CONTROL PANEL</p>
-</header>
-
-<section id="loginBox" class="card">
-<h2>Admin Login</h2>
-
-<label>Email</label>
-<input id="email" type="email" placeholder="Admin email">
-
-<label>Password</label>
-<input id="password" type="password" placeholder="Password">
-
-<button id="loginBtn">LOGIN</button>
-<p id="loginStatus" class="status"></p>
-</section>
-
-<div id="adminPanel" class="hidden">
-
-<div class="card">
-<h2>Dashboard</h2>
-<div class="stats">
-<div class="stat">Total Users<strong id="userCount">0</strong></div>
-<div class="stat">Deposits<strong id="depositCount">0</strong></div>
-<div class="stat">Withdrawals<strong id="withdrawCount">0</strong></div>
-<div class="stat">Admin<strong>ACTIVE</strong></div>
+<div id="loginView" class="login">
+ <div class="logo" style="margin:auto">V</div><h2 style="text-align:center;color:#075b34">VANTERRA ADMIN</h2>
+ <p class="sub">Sign in with the administrator account.</p>
+ <input class="field" id="email" type="email" placeholder="Admin email">
+ <input class="field" id="password" type="password" placeholder="Password">
+ <button class="btn" style="width:100%" onclick="login()">Sign in</button>
+ <p id="loginMsg" class="sub"></p>
+ <div class="notice">Only accounts explicitly assigned admin access in Firebase can open this panel. Creating a normal user account does not grant admin access.</div>
 </div>
+<div id="app" class="wrap hidden">
+ <header class="head"><div class="logo">V</div><div><div class="brand">VANTERRA GROUP <span>VIP</span></div><div class="sub">Administration panel</div></div><button class="btn light right" onclick="logout()">Sign out</button></header>
+ <div class="stats">
+  <div class="stat"><small>Users</small><strong id="usersCount">0</strong></div>
+  <div class="stat"><small>Pending deposits</small><strong id="depositsCount">0</strong></div>
+  <div class="stat"><small>Pending withdrawals</small><strong id="withdrawalsCount">0</strong></div>
+ </div>
+ <div class="notice">Approval changes the account balance only once, when the request is still pending. Confirm the transaction details before approving. Never approve a deposit based only on a screenshot.</div>
+ <div class="tabs">
+  <button class="tab active" onclick="setTab('deposit',this)">Deposits</button>
+  <button class="tab" onclick="setTab('withdrawal',this)">Withdrawals</button>
+  <button class="tab" onclick="setTab('users',this)">Users</button>
+ </div>
+ <div id="requestList"></div><div id="usersList" class="hidden"></div>
 </div>
-
-<div class="card">
-<h2>Users</h2>
-<div class="tablewrap">
-<table>
-<thead>
-<tr><th>UID</th><th>Name</th><th>Email</th></tr>
-</thead>
-<tbody id="usersTable"></tbody>
-</table>
-</div>
-</div>
-
-<div class="card">
-<h2>Deposit Requests</h2>
-<div class="tablewrap">
-<table>
-<thead>
-<tr><th>User</th><th>Amount</th><th>Status</th><th>Action</th></tr>
-</thead>
-<tbody id="depositTable"></tbody>
-</table>
-</div>
-</div>
-
-<div class="card">
-<h2>Withdraw Requests</h2>
-<div class="tablewrap">
-<table>
-<thead>
-<tr><th>User</th><th>Amount</th><th>Status</th><th>Action</th></tr>
-</thead>
-<tbody id="withdrawTable"></tbody>
-</table>
-</div>
-</div>
-
-<button id="refreshBtn" class="secondary">REFRESH DATA</button>
-<button id="logoutBtn" class="reject">LOG OUT</button>
-<p id="adminStatus" class="status"></p>
-</div>
-
-<script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
- getAuth,signInWithEmailAndPassword,
- onAuthStateChanged,signOut,getIdTokenResult
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-import {
- getDatabase,ref,get,update
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyACM6QvvNyueCkrM6GYMXOlyFQIfsW4rL0",
- authDomain: "vanterra-group-vip-2ccf7.firebaseapp.com",
- databaseURL: "https://vanterra-group-vip-2ccf7-default-rtdb.firebaseio.com",
- projectId: "vanterra-group-vip-2ccf7",
- storageBucket: "vanterra-group-vip-2ccf7.firebasestorage.app",
- messagingSenderId: "779490013341",
- appId: "1:779490013341:web:fd080b6ba07da4a45b6474",
- measurementId: "G-HG9MPYB2R3"
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig={
+ apiKey:"AIzaSyACM6QvvNyueCkrM6GYMXOlyFQIfsW4rL0",
+ authDomain:"vanterra-group-vip-2ccf7.firebaseapp.com",
+ databaseURL:"https://vanterra-group-vip-2ccf7-default-rtdb.firebaseio.com",
+ projectId:"vanterra-group-vip-2ccf7",
+ storageBucket:"vanterra-group-vip-2ccf7.firebasestorage.app",
+ messagingSenderId:"779490013341",
+ appId:"1:779490013341:web:fd080b6ba07da4a45b6474",
+ measurementId:"G-HG9MPYB2R3"
 };
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
-
-const $ = id => document.getElementById(id);
-
-function safe(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-$("loginBtn").onclick = async () => {
- $("loginStatus").textContent = "Please wait...";
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.database();
+let activeTab='deposit',allRequests={},allUsers={};
+function msg(t){document.getElementById('loginMsg').textContent=t}
+async function login(){try{await auth.signInWithEmailAndPassword(document.getElementById('email').value.trim(),document.getElementById('password').value)}catch(e){msg(e.message)}}
+function logout(){auth.signOut()}
+function setTab(tab,el){activeTab=tab;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+auth.onAuthStateChanged(async user=>{
+ if(!user){document.getElementById('loginView').classList.remove('hidden');document.getElementById('app').classList.add('hidden');return}
  try{
-  await signInWithEmailAndPassword(
-   auth,
-   $("email").value.trim(),
-   $("password").value
-  );
- }catch(e){
-  $("loginStatus").textContent = e.message;
- }
-};
-
-onAuthStateChanged(auth,async user=>{
- $("adminPanel").classList.add("hidden");
- if(!user){
-  $("loginBox").classList.remove("hidden");
-  return;
- }
-
- try{
-  const token = await getIdTokenResult(user,true);
-
-  if(token.claims.admin !== true){
-   $("loginStatus").textContent =
-   "Access denied. This account is not an authorized admin.";
-   await signOut(auth);
-   return;
-  }
-
-  $("loginBox").classList.add("hidden");
-  $("adminPanel").classList.remove("hidden");
-  loadData();
-
- }catch(e){
-  $("loginStatus").textContent = e.message;
- }
+  const roleSnap=await db.ref('admins/'+user.uid+'/role').once('value');
+  if(roleSnap.val()!=='admin'){await auth.signOut();msg('This account is not authorized as an administrator.');return}
+  document.getElementById('loginView').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
+  db.ref('users').on('value',s=>{allUsers=s.val()||{};document.getElementById('usersCount').textContent=Object.keys(allUsers).length;render()});
+  db.ref('requests').on('value',s=>{allRequests=s.val()||{};updateCounts();render()});
+ }catch(e){await auth.signOut();msg('Admin access check failed: '+e.message)}
 });
-
-async function loadData(){
-
- $("adminStatus").textContent = "Loading...";
-
- try{
-
-  const [users, deposits, withdrawals] = await Promise.all([
-   get(ref(db,"users")),
-   get(ref(db,"depositRequests")),
-   get(ref(db,"withdrawRequests"))
-  ]);
-
-  const u = users.val() || {};
-  const d = deposits.val() || {};
-  const w = withdrawals.val() || {};
-
-  $("userCount").textContent = Object.keys(u).length;
-
-  let userHTML = "";
-
-  Object.entries(u).forEach(([uid,data])=>{
-   const p = data.profile || {};
-   userHTML += `
-   <tr>
-    <td>${safe(uid)}</td>
-    <td>${safe(p.displayName)}</td>
-    <td>${safe(p.email)}</td>
-   </tr>`;
-  });
-
-  $("usersTable").innerHTML =
-   userHTML || "<tr><td colspan='3'>No users</td></tr>";
-
-  let depositHTML = "";
-  let depositTotal = 0;
-
-  Object.entries(d).forEach(([uid,items])=>{
-   Object.entries(items || {}).forEach(([id,r])=>{
-    depositTotal++;
-    depositHTML += `
-    <tr>
-     <td>${safe(uid)}</td>
-     <td>${safe(r.amount)}</td>
-     <td>${safe(r.status || "pending")}</td>
-     <td>${actions("depositRequests",uid,id,r.status)}</td>
-    </tr>`;
-   });
-  });
-
-  $("depositTable").innerHTML =
-   depositHTML || "<tr><td colspan='4'>No requests</td></tr>";
-
-  let withdrawHTML = "";
-  let withdrawTotal = 0;
-
-  Object.entries(w).forEach(([uid,items])=>{
-   Object.entries(items || {}).forEach(([id,r])=>{
-    withdrawTotal++;
-    withdrawHTML += `
-    <tr>
-     <td>${safe(uid)}</td>
-     <td>${safe(r.amount)}</td>
-     <td>${safe(r.status || "pending")}</td>
-     <td>${actions("withdrawRequests",uid,id,r.status)}</td>
-    </tr>`;
-   });
-  });
-
-  $("withdrawTable").innerHTML =
-   withdrawHTML || "<tr><td colspan='4'>No requests</td></tr>";
-
-  $("depositCount").textContent = depositTotal;
-  $("withdrawCount").textContent = withdrawTotal;
-
-  $("adminStatus").textContent = "Data loaded.";
-
- }catch(e){
-  $("adminStatus").textContent =
-   "Database error: " + e.message;
- }
+function updateCounts(){
+ let d=0,w=0;Object.values(allRequests.deposit||{}).forEach(u=>Object.values(u||{}).forEach(r=>{if(r.status==='pending')d++}));
+ Object.values(allRequests.withdrawal||{}).forEach(u=>Object.values(u||{}).forEach(r=>{if(r.status==='pending')w++}));
+ document.getElementById('depositsCount').textContent=d;document.getElementById('withdrawalsCount').textContent=w;
 }
-
-function actions(path,uid,id,status){
-
- if(status && status !== "pending") return "Reviewed";
-
- return `
- <button data-path="${path}" data-uid="${safe(uid)}"
- data-id="${safe(id)}" data-status="approved">Approve</button>
- <button class="reject" data-path="${path}"
- data-uid="${safe(uid)}" data-id="${safe(id)}"
- data-status="rejected">Reject</button>`;
-}
-
-document.addEventListener("click",async e=>{
-
- const b = e.target.closest("button[data-path]");
- if(!b) return;
-
- const {path,uid,id,status} = b.dataset;
-
- if(!confirm("Are you sure?")) return;
-
- try{
-  await update(
-   ref(db,path+"/"+uid+"/"+id),
-   {status:status,reviewedAt:Date.now()}
-  );
-
-  $("adminStatus").textContent =
-   "Request status updated. No money was transferred.";
-
-  loadData();
-
- }catch(err){
-  $("adminStatus").textContent =
-   "Update failed: "+err.message;
+function render(){
+ const list=document.getElementById('requestList'),users=document.getElementById('usersList');
+ if(activeTab==='users'){list.classList.add('hidden');users.classList.remove('hidden');users.innerHTML='';
+  Object.entries(allUsers).forEach(([uid,u])=>{const el=document.createElement('div');el.className='request';el.innerHTML=`<b>${esc(u.email||'No email')}</b><div class="meta">UID: ${esc(uid)}<br>Balance: ${Number(u.balance||0).toFixed(2)} USDT<br>Recharge total: ${Number(u.rechargeTotal||0).toFixed(2)} USDT<br>VIP: ${esc(u.vipLevel||0)}<br>Invite code: ${esc(u.invitationCode||'—')}</div>`;users.appendChild(el)});
+  if(!users.children.length)users.innerHTML='<div class="empty">No users found.</div>';return;
  }
-});
-
-$("refreshBtn").onclick = loadData;
-$("logoutBtn").onclick = ()=>signOut(auth);
-
-</script>
-</body>
-</html>
+ users.classList.add('hidden');list.classList.remove('hidden');list.innerHTML='';
+ const bucket=allRequests[activeTab]||{};let count=0;
+ Object.entries(bucket).forEach(([uid,items])=>Object.entries(items||{}).forEach(([rid,r])=>{
+  count++;const u=allUsers[uid]||{};const el=document.createElement('div');el.className='request';
+  const detail=activeTab==='deposit'?`Transaction ID: ${esc(r.transactionId||'—')}`:`Wallet: ${esc(r.walletAddress||'—')}`;
+  const date=r.createdAt?new Date(r.createdAt).toLocaleString():'—';
+  el.innerHTML=`<div class="request-top"><b>${esc(u.email||uid)}</b><span class="status ${esc(r.status||'pending')}">${esc(r.status||'pending')}</span></div><div class="amount">${Number(r.amount||0).toFixed(2)} USDT</div><div class="meta">${detail}<br>Request ID: ${esc(rid)}<br>${date}</div>${r.status==='pending'?`<div class="actions"><button class="btn" onclick="review('${activeTab}','${uid}','${rid}','approved')">Approve</button><button class="btn red" onclick="review('${activeTab}','${uid}','${rid}','rejected')">Reject</button></div>`:''}`;
+  list.appendChild(el);
+ }));
+ if(!count)list.innerHTML='<div class="empty">No requests in this section.</div>';
+}
+async function review(type,uid,rid,status){
+ if(!confirm((status==='approved'?'Approve':'Reject')+' this '+type+' request?'))return;
+ const root=db.ref('/');
+ try{
+  const result=await root.transaction(data=>{
+   if(!data||!data.requests||!data.requests[type]||!data.requests[type][uid]||!data.requests[type][uid][rid])return;
+   const req=data.requests[type][uid][rid];
+   if(req.status!=='pending')return;
+   const amount=Number(req.amount);
+   if(!Number.isFinite(amount)||amount<=0)return;
+   const user=data.users&&data.users[uid];if(!user)return;
+   if(status==='approved'){
+    const bal=Number(user.balance||0);
+    if(type==='withdrawal'&&bal<amount)return;
+    user.balance=type==='deposit'?bal+amount:bal-amount;
+    if(type==='deposit')user.rechargeTotal=Number(user.rechargeTotal||0)+amount;
+   }
+   req.status=status;req.reviewedAt=Date.now();req.reviewedBy=auth.currentUser.uid;
+   return data;
+  },undefined,false);
+  if(!result.committed)throw new Error('Request was already reviewed, user missing, or withdrawal balance is insufficient.');
+  alert('Request '+status+'.');
+ }catch(e){alert('Could not process: '+e.message)}
+}
+</script></body></html>
